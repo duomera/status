@@ -1,31 +1,28 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Duomera's status page (https://status.duomera.com), run by Upptime from GitHub Actions: each site below is checked
+# every 5 minutes from GitHub's servers, outside Duomera's own, and an issue is opened here while one is down.
+# How it's set up and looked after: docs/RUNBOOKS.md in duomera/paas, "Status page".
+owner: duomera
+repo: status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Website
+    url: https://duomera.com
+  - name: Dashboard and API
+    url: https://paas.duomera.com/healthz
+  # A production site Duomera hosts (its demo): the edge every customer's site goes through
+  - name: Customer sites
+    url: https://live-demo.dev.duomera.com/web/login
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.duomera.com
+  logoUrl: https://duomera.com/favicon.svg
+  name: Duomera status
+  introTitle: "**Duomera** status"
+  introMessage: Whether duomera.com, the Duomera dashboard and API, and the sites Duomera hosts are up, checked every 5 minutes from outside our servers. Our [service level agreement](https://duomera.com/sla) says what we commit to. Questions or problems? Write to support@duomera.com.
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+    - title: duomera.com
+      href: https://duomera.com
+    - title: Service level agreement
+      href: https://duomera.com/sla
