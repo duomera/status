@@ -1,0 +1,140 @@
+/* Duomera's look for the status page: the dashboard's colours (web-next's odoo theme, light and dark, following the
+   visitor's system setting) and its typeface, Roboto, served from this site (no third-party font requests).
+   Upptime's global.css reads the variables below. Roboto: SIL Open Font License 1.1 (fonts/OFL.txt). */
+
+@font-face {
+  font-family: 'Roboto Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/duomera/fonts/roboto-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Roboto Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/duomera/fonts/roboto-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* html:root outranks Upptime's own themes (:root), which its page script loads after this file. */
+html:root {
+  color-scheme: light;
+  --body-background-color: #faf6fa;
+  --body-text-color: #232123;
+  --card-background-color: #fffbff;
+  --nav-background-color: #fffbff;
+  --nav-border-bottom-color: #d9d5d9;
+  --nav-current-border-bottom-color: #764065;
+  --card-border-color: #d9d5d9;
+  --down-border-left-color: #b84d49;
+  --down-background-color: #ffecea;
+  --degraded-border-left-color: #9c6900;
+  --up-border-left-color: #1c8742;
+  --tag-color: #ffffff;
+  --tag-up-background-color: #1c8742;
+  --tag-down-background-color: #b84d49;
+  --tag-degraded-background-color: #9c6900;
+  --change-background-color: #ffeed8;
+  --error-button-border-color: #663356;
+  --error-button-background-color: #764065;
+  --error-button-color: #ffffff;
+  --submit-button-border-color: #663356;
+  --submit-button-background-color: #764065;
+  --submit-button-color: #ffffff;
+  --code-color: #232123;
+  --code-background-color: #f3eff3;
+  --link-color: #7a4c6b;
+  --graph-opacity: 1;
+  --graph-filter: none;
+  /* Upptime draws the summary's response-time graphs in teal; this turns them to Duomera's plum (below). */
+  --duomera-graph-filter: hue-rotate(150deg) saturate(0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root {
+    color-scheme: dark;
+    --body-background-color: #0f0c0e;
+    --body-text-color: #f1edf0;
+    --card-background-color: #151315;
+    --nav-background-color: #151315;
+    --nav-border-bottom-color: #343134;
+    --nav-current-border-bottom-color: #ab7097;
+    --card-border-color: #343134;
+    --down-border-left-color: #cd605a;
+    --down-background-color: #2e110f;
+    --degraded-border-left-color: #b37900;
+    --up-border-left-color: #399d57;
+    --tag-color: #0f0c0e;
+    --tag-up-background-color: #399d57;
+    --tag-down-background-color: #cd605a;
+    --tag-degraded-background-color: #b37900;
+    --change-background-color: #281700;
+    --error-button-border-color: #ba80a6;
+    --error-button-background-color: #ab7097;
+    --error-button-color: #0f0c0e;
+    --submit-button-border-color: #ba80a6;
+    --submit-button-background-color: #ab7097;
+    --submit-button-color: #0f0c0e;
+    --code-color: #f1edf0;
+    --code-background-color: #242123;
+    --link-color: #e0abcd;
+    --graph-opacity: 1;
+    --graph-filter: none;
+    --duomera-graph-filter: hue-rotate(150deg) saturate(0.5) brightness(0.85);
+  }
+}
+
+/* The dashboard's typeface, weights and corners (html body: above global.css, which loads after this file). */
+html body {
+  font-family: 'Roboto Variable', ui-sans-serif, system-ui, sans-serif;
+}
+html body h1 {
+  font-weight: 650;
+}
+html body h2,
+html body h3,
+html body h4 {
+  font-weight: 600;
+}
+html body article {
+  border-radius: 0.375rem;
+}
+html body .tag {
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+html body main p a,
+html body main li a {
+  color: var(--link-color);
+}
+html body .submit-button {
+  background: var(--submit-button-background-color);
+  color: var(--submit-button-color);
+  border-color: var(--submit-button-border-color);
+}
+
+/* The summary's graph is each card's background picture: drawn again in a layer under the card's text, so only the
+   graph takes the colour filter. */
+html body article.graph {
+  background-image: none;
+  isolation: isolate;
+}
+html body article.graph::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--background);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center right;
+  border-radius: inherit;
+  filter: var(--duomera-graph-filter);
+  pointer-events: none;
+}
